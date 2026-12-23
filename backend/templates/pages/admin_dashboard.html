@@ -1,0 +1,655 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Medicare Plus Hospital</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#087F8C',
+        'medical-blue': '#176B87',
+        'soft-green': '#36A889',
+        'dark-navy': '#172B3A',
+        'light-ice': '#F3F8FA',
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFF8FF',
+        'on-primary-container': '#00363D',
+        'secondary': '#176B87',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F4FF',
+        'on-secondary-container': '#003546',
+        'accent': '#36A889',
+        'on-accent': '#002118',
+        'tertiary-container': '#BAFFE5',
+        'on-tertiary-container': '#00382B',
+        'surface': '#FFFFFF',
+        'surface-light': '#F3F8FA',
+        'surface-container': '#E8F3F5',
+        'on-surface': '#172B3A',
+        'on-surface-muted': '#4D6171',
+        'outline': '#889395',
+        'outline-variant': '#D9E5E7',
+        'success': '#006B54',
+        'on-success': '#FFFFFF',
+        'success-container': '#BAFFE5',
+        'on-success-container': '#00382B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#4A2800',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cantarell"', 'sans-serif'],
+        'headline': ['"Cantarell"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="/static/css/hms.css">
+</head>
+<body data-hms-page="admin_dashboard" class="bg-surface-light text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Admin Desktop Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex w-64 bg-surface border-r border-outline-variant flex-col justify-between min-h-[1024px] shrink-0 transition-all duration-200" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center gap-gutter-sm">
+          <img src="/static/images/logo.jpeg" alt="Medicare Plus Hospital Logo" class="w-10 h-10 rounded object-cover bg-surface border border-outline-variant shrink-0">
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span class="font-headline text-title-sm text-on-surface leading-none truncate" data-design-text-token="title-sm">MEDICARE PLUS</span>
+            <span class="font-label text-label-sm text-secondary uppercase tracking-wider mt-0.5" data-design-text-token="label-sm">ADMIN PORTAL</span>
+          </div>
+        </div>
+
+        <nav class="p-3 flex flex-col gap-0.5" aria-label="Admin Navigation">
+          <span class="sidebar-label px-3 pt-2 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Overview</span>
+          <a href="/admin-panel/dashboard/" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Dashboard</span>
+          </a>
+
+          <span class="sidebar-label px-3 pt-3 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Clinical &amp; Patients</span>
+          <a href="/admin-panel/patients/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">groups</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Patient Management</span>
+          </a>
+          <a href="/admin-panel/doctors/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">stethoscope</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Doctor Management</span>
+          </a>
+          <a href="/admin-panel/specialities/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">medical_services</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Speciality Management</span>
+          </a>
+
+          <span class="sidebar-label px-3 pt-3 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Operations</span>
+          <a href="/admin-panel/appointments/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">event_note</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Appointment Management</span>
+          </a>
+          <a href="/admin-panel/emergency/" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-error shrink-0" aria-hidden="true">emergency</span>
+              <span class="sidebar-label truncate" data-design-text-token="label-md">Emergency Appointments</span>
+            </span>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </a>
+          <a href="/admin-panel/schedules/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">calendar_month</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Schedule Management</span>
+          </a>
+
+          <span class="sidebar-label px-3 pt-3 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Finance &amp; Analytics</span>
+          <a href="/admin-panel/payments/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">payments</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Payment Management</span>
+          </a>
+          <a href="/admin-panel/revenue/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">bar_chart</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Revenue Reports</span>
+          </a>
+          <a href="/admin-panel/reports/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">analytics</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Reports and Analytics</span>
+          </a>
+
+          <span class="sidebar-label px-3 pt-3 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">System</span>
+          <a href="/admin-panel/notifications/" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">notifications</span>
+              <span class="sidebar-label truncate" data-design-text-token="label-md">Notifications</span>
+            </span>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">5</span>
+          </a>
+          <a href="/admin-panel/profile/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">manage_accounts</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Admin Profile</span>
+          </a>
+          <a href="/admin-panel/settings/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-outline-variant">
+        <a href="/admin-panel/login/" class="flex items-center gap-3 px-3 py-2 rounded text-error hover:bg-error-container font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">logout</span>
+          <span class="sidebar-label" data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-on-surface/40"></div>
+      <aside class="relative w-72 max-w-full bg-surface min-h-[1024px] border-r border-outline-variant flex flex-col justify-between z-10 overflow-y-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div>
+          <div class="h-16 px-4 border-b border-outline-variant flex items-center justify-between">
+            <span class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">MEDICARE PLUS · ADMIN</span>
+            <button type="button" id="mobile-drawer-close" aria-label="Close navigation menu" class="p-1.5 rounded text-on-surface-muted hover:bg-surface-light">
+              <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav class="p-3 flex flex-col gap-1" aria-label="Mobile Admin Navigation">
+            <a href="/admin-panel/dashboard/" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md">Dashboard</a>
+            <a href="/admin-panel/patients/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Patient Management</a>
+            <a href="/admin-panel/doctors/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Doctor Management</a>
+            <a href="/admin-panel/specialities/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Speciality Management</a>
+            <a href="/admin-panel/appointments/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Appointment Management</a>
+            <a href="/admin-panel/emergency/" class="px-3 py-2 rounded text-error font-label text-label-md">Emergency Appointments (3)</a>
+            <a href="/admin-panel/payments/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Payment Management</a>
+            <a href="/admin-panel/revenue/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Revenue Reports</a>
+            <a href="/admin-panel/schedules/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Schedule Management</a>
+            <a href="/admin-panel/notifications/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Notifications (5)</a>
+            <a href="/admin-panel/reports/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Reports and Analytics</a>
+            <a href="/admin-panel/profile/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Admin Profile</a>
+            <a href="/admin-panel/settings/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Settings</a>
+          </nav>
+        </div>
+        <div class="p-3 border-t border-outline-variant">
+          <a href="/admin-panel/login/" class="block px-3 py-2 rounded text-error font-label text-label-md">Logout</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Admin Topbar -->
+      <header class="h-16 bg-surface border-b border-outline-variant px-4 sm:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-light border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Toggle sidebar width" class="hidden lg:inline-flex items-center justify-center w-9 h-9 rounded bg-surface-light border border-outline-variant text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_open</span>
+          </button>
+          <div class="min-w-0">
+            <h1 class="font-headline text-title-lg text-on-surface truncate" data-design-text-token="title-lg">Admin Dashboard</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="/admin-panel/emergency/" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm hover:opacity-90">
+            <span class="w-2 h-2 rounded-full bg-error"></span>
+            <span data-design-text-token="label-sm">3 Emergency Requests</span>
+          </a>
+          <a href="/admin-panel/notifications/" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-light border border-outline-variant text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">5</span>
+          </a>
+          <a href="/admin-panel/profile/" class="inline-flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-full bg-surface-light border border-outline-variant hover:bg-surface-container">
+            <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-sm">VM</div>
+            <div class="hidden md:flex flex-col text-left">
+              <span class="font-label text-label-sm text-on-surface leading-tight" data-design-text-token="label-sm">Vikram Malhotra</span>
+              <span class="font-body text-body-sm text-on-surface-muted leading-tight" data-design-text-token="body-sm">Super Admin</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="flex-1 p-4 sm:p-gutter-lg space-y-6">
+        <!-- Quick Action Banner -->
+        <div class="bg-surface border border-outline-variant rounded-lg p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm text-secondary uppercase tracking-wider" data-design-text-token="label-sm">Medicare Plus Command Center · Wed, 23 Dec 2026</span>
+            <h2 class="font-headline text-headline-sm text-on-surface mt-0.5" data-design-text-token="headline-sm">Hospital Operations Overview</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Active departments: Cardiology (9:00 AM – 1:00 PM) &amp; Physiotherapy (9:00 AM – 6:00 PM). Emergency Desk: 24/7.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a href="/admin-panel/emergency/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-error text-on-error font-label text-label-md hover:opacity-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">emergency</span>
+              <span data-design-text-token="label-md">Review Emergency (3)</span>
+            </a>
+            <a href="/admin-panel/payments/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-md hover:bg-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-md">Verify Offline Payments</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 8 Overview Metric Cards -->
+        <section aria-label="Key Hospital Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-surface border border-outline-variant rounded-lg p-4 flex items-start justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Registered Patients</p>
+              <p class="font-headline text-headline-md text-on-surface mt-1 tabular-nums" data-design-text-token="headline-md">1,482</p>
+              <p class="font-body text-body-sm text-success mt-1" data-design-text-token="body-sm">+18 this week</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+            </span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-4 flex items-start justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Doctors</p>
+              <p class="font-headline text-headline-md text-on-surface mt-1 tabular-nums" data-design-text-token="headline-md">2</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Cardiology &amp; Physiotherapy</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">stethoscope</span>
+            </span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-4 flex items-start justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Appointments</p>
+              <p class="font-headline text-headline-md text-on-surface mt-1 tabular-nums" data-design-text-token="headline-md">3,940</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">All-time bookings</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-surface-container text-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">event_available</span>
+            </span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-4 flex items-start justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Today&#39;s Appointments</p>
+              <p class="font-headline text-headline-md text-on-surface mt-1 tabular-nums" data-design-text-token="headline-md">24</p>
+              <p class="font-body text-body-sm text-secondary mt-1" data-design-text-token="body-sm">14 Cardiology · 10 Physio</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">today</span>
+            </span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-4 flex items-start justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Pending Appointments</p>
+              <p class="font-headline text-headline-md text-warning mt-1 tabular-nums" data-design-text-token="headline-md">7</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Requires confirmation</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">pending_actions</span>
+            </span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-4 flex items-start justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Confirmed Appointments</p>
+              <p class="font-headline text-headline-md text-success mt-1 tabular-nums" data-design-text-token="headline-md">15</p>
+              <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Scheduled for today</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+            </span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-4 flex items-start justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Emergency Appointments</p>
+              <p class="font-headline text-headline-md text-error mt-1 tabular-nums" data-design-text-token="headline-md">3</p>
+              <p class="font-body text-body-sm text-error mt-1" data-design-text-token="body-sm">₹1,000 · Pending availability</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">emergency</span>
+            </span>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-lg p-4 flex items-start justify-between gap-3">
+            <div>
+              <p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Revenue (Verified)</p>
+              <p class="font-headline text-headline-md text-on-surface mt-1 tabular-nums" data-design-text-token="headline-md">₹18,42,500</p>
+              <p class="font-body text-body-sm text-success mt-1" data-design-text-token="body-sm">Offline reception verified</p>
+            </div>
+            <span class="w-10 h-10 rounded-md bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
+            </span>
+          </div>
+        </section>
+
+        <!-- 4 Visual Analytics Charts -->
+        <section aria-label="Visual Analytics" class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <!-- Chart 1: Monthly Appointment Chart -->
+          <div class="bg-surface border border-outline-variant rounded-lg p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Monthly Appointment Volume</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Jul – Dec 2026 (Total: 2,140 bookings)</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">+12.4% MoM</span>
+            </div>
+            <svg viewBox="0 0 460 180" class="w-full h-44" role="img" aria-label="Monthly appointment volume bar chart">
+              <line x1="36" y1="20" x2="440" y2="20" stroke="#D9E5E7" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="65" x2="440" y2="65" stroke="#D9E5E7" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="110" x2="440" y2="110" stroke="#D9E5E7" stroke-dasharray="3 3"></line>
+              <line x1="36" y1="150" x2="440" y2="150" stroke="#889395"></line>
+              <text x="8" y="24" fill="#4D6171" font-size="10" font-family="Poppins">450</text>
+              <text x="8" y="69" fill="#4D6171" font-size="10" font-family="Poppins">300</text>
+              <text x="8" y="114" fill="#4D6171" font-size="10" font-family="Poppins">150</text>
+              <text x="18" y="154" fill="#4D6171" font-size="10" font-family="Poppins">0</text>
+
+              <rect x="58" y="68" width="36" height="82" rx="4" fill="#176B87"></rect>
+              <text x="76" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Jul</text>
+
+              <rect x="122" y="56" width="36" height="94" rx="4" fill="#176B87"></rect>
+              <text x="140" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Aug</text>
+
+              <rect x="186" y="62" width="36" height="88" rx="4" fill="#176B87"></rect>
+              <text x="204" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Sep</text>
+
+              <rect x="250" y="45" width="36" height="105" rx="4" fill="#087F8C"></rect>
+              <text x="268" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Oct</text>
+
+              <rect x="314" y="38" width="36" height="112" rx="4" fill="#087F8C"></rect>
+              <text x="332" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Nov</text>
+
+              <rect x="378" y="26" width="36" height="124" rx="4" fill="#36A889"></rect>
+              <text x="396" y="168" text-anchor="middle" fill="#172B3A" font-weight="600" font-size="11" font-family="Poppins">Dec</text>
+            </svg>
+          </div>
+
+          <!-- Chart 2: Monthly Revenue Chart -->
+          <div class="bg-surface border border-outline-variant rounded-lg p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Monthly Verified Revenue</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Only reception-verified offline payments (₹)</p>
+              </div>
+              <a href="/admin-panel/revenue/" class="font-label text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">Full Report →</a>
+            </div>
+            <svg viewBox="0 0 460 180" class="w-full h-44" role="img" aria-label="Monthly verified revenue trend chart">
+              <line x1="42" y1="20" x2="440" y2="20" stroke="#D9E5E7" stroke-dasharray="3 3"></line>
+              <line x1="42" y1="65" x2="440" y2="65" stroke="#D9E5E7" stroke-dasharray="3 3"></line>
+              <line x1="42" y1="110" x2="440" y2="110" stroke="#D9E5E7" stroke-dasharray="3 3"></line>
+              <line x1="42" y1="150" x2="440" y2="150" stroke="#889395"></line>
+              <text x="4" y="24" fill="#4D6171" font-size="10" font-family="Poppins">₹4L</text>
+              <text x="4" y="69" fill="#4D6171" font-size="10" font-family="Poppins">₹3L</text>
+              <text x="4" y="114" fill="#4D6171" font-size="10" font-family="Poppins">₹2L</text>
+              <text x="4" y="154" fill="#4D6171" font-size="10" font-family="Poppins">₹0</text>
+
+              <polyline fill="none" stroke="#087F8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="76,92 140,80 204,84 268,62 332,50 396,32"></polyline>
+              <circle cx="76" cy="92" r="4.5" fill="#087F8C"></circle>
+              <circle cx="140" cy="80" r="4.5" fill="#087F8C"></circle>
+              <circle cx="204" cy="84" r="4.5" fill="#087F8C"></circle>
+              <circle cx="268" cy="62" r="4.5" fill="#087F8C"></circle>
+              <circle cx="332" cy="50" r="4.5" fill="#087F8C"></circle>
+              <circle cx="396" cy="32" r="5.5" fill="#36A889" stroke="#FFFFFF" stroke-width="2"></circle>
+
+              <text x="76" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Jul</text>
+              <text x="140" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Aug</text>
+              <text x="204" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Sep</text>
+              <text x="268" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Oct</text>
+              <text x="332" y="168" text-anchor="middle" fill="#4D6171" font-size="11" font-family="Poppins">Nov</text>
+              <text x="396" y="168" text-anchor="middle" fill="#172B3A" font-weight="600" font-size="11" font-family="Poppins">Dec</text>
+            </svg>
+          </div>
+
+          <!-- Chart 3: Cardiology vs Physiotherapy Comparison -->
+          <div class="bg-surface border border-outline-variant rounded-lg p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Cardiology vs Physiotherapy</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Appointment share across the 2 active specialities</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">3,940 Total</span>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cardiology Department</span>
+                  <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">2,285 (58%)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-3 rounded-full bg-primary" style="width: 58%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Physiotherapy Department</span>
+                  <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">1,655 (42%)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-3 rounded-full bg-accent" style="width: 42%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 4: Emergency vs Advance Appointment Comparison -->
+          <div class="bg-surface border border-outline-variant rounded-lg p-5">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Emergency vs Advance Bookings</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">₹1,000 Emergency vs ₹500 Advance (≥2 days prior)</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted" data-design-text-token="mono-sm">Dec 2026</span>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Advance Appointments (₹500)</span>
+                  <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">342 (86%)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-3 rounded-full bg-secondary" style="width: 86%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Emergency Appointments (₹1,000)</span>
+                  <span class="font-mono text-mono-sm text-error tabular-nums" data-design-text-token="mono-sm">56 (14%)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-surface-container overflow-hidden">
+                  <div class="h-3 rounded-full bg-error" style="width: 14%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Today's Appointments & Recent Activity -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <!-- Today's Appointment List -->
+          <div class="xl:col-span-8 bg-surface border border-outline-variant rounded-lg overflow-hidden">
+            <div class="px-5 py-4 border-b border-outline-variant flex items-center justify-between">
+              <div>
+                <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Today&#39;s Appointment List</h3>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Wednesday, 23 Dec 2026 · Cardiology &amp; Physiotherapy</p>
+              </div>
+              <a href="/admin-panel/appointments/" class="font-label text-label-md text-secondary hover:underline" data-design-text-token="label-md">View All →</a>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-light border-b border-outline-variant font-label text-label-sm text-on-surface-muted uppercase">
+                    <th class="py-3 px-4">ID</th>
+                    <th class="py-3 px-4">Patient</th>
+                    <th class="py-3 px-4">Speciality</th>
+                    <th class="py-3 px-4">Time</th>
+                    <th class="py-3 px-4">Type</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 px-4 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+                  <tr class="hover:bg-surface-light">
+                    <td class="py-3 px-4 font-mono text-mono-sm tabular-nums">APT-9042</td>
+                    <td class="py-3 px-4 font-medium text-on-surface">Ananya Sharma</td>
+                    <td class="py-3 px-4">Cardiology</td>
+                    <td class="py-3 px-4 tabular-nums">09:30 AM</td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Advance · ₹500</span></td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Confirmed</span></td>
+                    <td class="py-3 px-4 text-right"><a href="/admin-panel/appointments/details/" class="font-label text-label-sm text-secondary hover:underline">Manage</a></td>
+                  </tr>
+                  <tr class="hover:bg-surface-light">
+                    <td class="py-3 px-4 font-mono text-mono-sm tabular-nums">EMG-3108</td>
+                    <td class="py-3 px-4 font-medium text-on-surface">Rajesh Nair</td>
+                    <td class="py-3 px-4">Cardiology</td>
+                    <td class="py-3 px-4 tabular-nums">Immediate</td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Emergency · ₹1,000</span></td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span></td>
+                    <td class="py-3 px-4 text-right"><a href="/admin-panel/emergency/" class="font-label text-label-sm text-error hover:underline">Verify</a></td>
+                  </tr>
+                  <tr class="hover:bg-surface-light">
+                    <td class="py-3 px-4 font-mono text-mono-sm tabular-nums">APT-9045</td>
+                    <td class="py-3 px-4 font-medium text-on-surface">Meera Krishnan</td>
+                    <td class="py-3 px-4">Physiotherapy</td>
+                    <td class="py-3 px-4 tabular-nums">11:00 AM</td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Advance · ₹500</span></td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Confirmed</span></td>
+                    <td class="py-3 px-4 text-right"><a href="/admin-panel/appointments/details/" class="font-label text-label-sm text-secondary hover:underline">Manage</a></td>
+                  </tr>
+                  <tr class="hover:bg-surface-light">
+                    <td class="py-3 px-4 font-mono text-mono-sm tabular-nums">APT-9049</td>
+                    <td class="py-3 px-4 font-medium text-on-surface">Suresh Kulkarni</td>
+                    <td class="py-3 px-4">Physiotherapy</td>
+                    <td class="py-3 px-4 tabular-nums">02:30 PM</td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Advance · ₹500</span></td>
+                    <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span></td>
+                    <td class="py-3 px-4 text-right"><a href="/admin-panel/appointments/details/" class="font-label text-label-sm text-secondary hover:underline">Manage</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="xl:col-span-4 bg-surface border border-outline-variant rounded-lg p-5 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Recent Activity</h3>
+              <a href="/admin-panel/notifications/" class="font-label text-label-sm text-secondary hover:underline" data-design-text-token="label-sm">All Alerts</a>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">emergency</span>
+                </span>
+                <div>
+                  <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">New Emergency Cardiology request from <strong>Rajesh Nair</strong> (₹1,000).</p>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">4 mins ago</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+                </span>
+                <div>
+                  <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Offline payment <strong>₹500</strong> verified for APT-9042 (Receipt #RCP-8841).</p>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">18 mins ago</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+                </span>
+                <div>
+                  <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">New patient registered: <strong>Kavita Deshmukh</strong> (PT-2026-0148).</p>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">42 mins ago</span>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-8 h-8 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_busy</span>
+                </span>
+                <div>
+                  <p class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Patient <strong>Rohan Verma</strong> cancelled APT-9031 (Physiotherapy).</p>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">1 hr ago</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  
+
+
+  <div id="hms-toast-root" class="hms-toast-root" aria-live="polite"></div>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/admin_pages.js"></script>
+  <script src="/static/js/app.js"></script>
+</body></html>

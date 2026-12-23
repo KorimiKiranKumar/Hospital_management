@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Details — Medicare Plus Hospital</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#087F8C',
+        'medical-blue': '#176B87',
+        'soft-green': '#36A889',
+        'dark-navy': '#172B3A',
+        'light-ice': '#F3F8FA',
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFF8FF',
+        'on-primary-container': '#00363D',
+        'secondary': '#176B87',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F4FF',
+        'on-secondary-container': '#003546',
+        'accent': '#36A889',
+        'on-accent': '#002118',
+        'tertiary-container': '#BAFFE5',
+        'on-tertiary-container': '#00382B',
+        'surface': '#FFFFFF',
+        'surface-light': '#F3F8FA',
+        'surface-container': '#E8F3F5',
+        'on-surface': '#172B3A',
+        'on-surface-muted': '#4D6171',
+        'outline': '#889395',
+        'outline-variant': '#D9E5E7',
+        'success': '#006B54',
+        'on-success': '#FFFFFF',
+        'success-container': '#BAFFE5',
+        'on-success-container': '#00382B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#4A2800',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cantarell"', 'sans-serif'],
+        'headline': ['"Cantarell"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="/static/css/hms.css">
+</head>
+<body data-hms-page="payment_details" class="bg-surface-light text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-64 bg-surface border-r border-outline-variant flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <img src="/static/images/logo.jpeg" alt="Medicare Plus Hospital Logo" class="w-10 h-10 rounded object-cover bg-surface border border-outline-variant shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-sm text-on-surface leading-none" data-design-text-token="title-sm">MEDICARE PLUS</span>
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">PATIENT PORTAL</span>
+          </div>
+        </div>
+        <nav class="p-gutter-md flex flex-col gap-1" aria-label="Patient Portal Navigation">
+          <a href="/patient/dashboard/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/patient/book-appointment/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_add_on</span>
+            <span data-design-text-token="label-lg">Book Appointment</span>
+          </a>
+          <a href="/patient/appointments/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-lg">My Appointments</span>
+          </a>
+          <a href="/patient/history/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Appointment History</span>
+          </a>
+          <a href="/patient/payments/" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Payment Details</span>
+          </a>
+          <a href="/patient/profile/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">My Profile</span>
+          </a>
+          <a href="/patient/notifications/" class="flex items-center justify-between px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg">Notifications</span>
+            </span>
+            
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant">
+        <a href="/login/" class="flex items-center gap-3 px-3 py-2.5 rounded text-error hover:bg-error-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-outline-variant px-4 sm:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button id="portal-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-light border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Payment Details</h1>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="/patient/notifications/" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-light text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+          </a>
+          <a href="/patient/profile/" class="flex items-center gap-2.5">
+            <img src="/static/images/patient_avatar.jpeg" alt="Patient" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+            <span class="hidden sm:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Patient</span>
+          </a>
+        </div>
+      </header>
+
+      <nav id="portal-mobile-nav" hidden class="lg:hidden bg-surface border-b border-outline-variant px-4 py-3 flex flex-col gap-1">
+        <a href="/patient/dashboard/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Dashboard</a>
+        <a href="/patient/book-appointment/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Book Appointment</a>
+        <a href="/patient/appointments/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">My Appointments</a>
+        <a href="/patient/history/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Appointment History</a>
+        <a href="/patient/payments/" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md">Payment Details</a>
+        <a href="/patient/profile/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">My Profile</a>
+        <a href="/patient/notifications/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Notifications</a>
+        <a href="/login/" class="px-3 py-2 rounded text-error font-label text-label-md">Logout</a>
+      </nav>
+
+      <main class="flex-1 p-4 sm:p-gutter-xl max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Offline Payment Policy Banner -->
+        <section class="bg-primary-container/40 border border-primary/30 rounded-lg p-gutter-lg flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">info</span>
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Offline Payment at Hospital Reception</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Please pay your consultation fee at the hospital reception. Your payment status will be updated after verification by hospital staff.
+            </p>
+            <p class="font-body text-body-sm text-on-surface-muted pt-1" data-design-text-token="body-sm">
+              Fee Schedule: Advance Appointment (booked ≥2 days in advance) = ₹500 · Emergency Appointment = ₹1,000.
+            </p>
+          </div>
+        </section>
+
+        <!-- Payment Records Table -->
+        <div class="w-full overflow-x-auto bg-surface border border-outline-variant rounded-lg shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-light border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Appointment ID</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Consultation Fee</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Payment Method</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Payment Status</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Payment Date</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-on-surface-muted">Receipt Number</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr><td colspan="6" class="px-4 py-8 text-center text-sm text-on-surface-muted">Loading payment records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  
+
+
+  <div id="hms-toast-root" class="hms-toast-root" aria-live="polite"></div>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body></html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Profile — Medicare Plus Hospital</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#087F8C',
+        'medical-blue': '#176B87',
+        'soft-green': '#36A889',
+        'dark-navy': '#172B3A',
+        'light-ice': '#F3F8FA',
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFF8FF',
+        'on-primary-container': '#00363D',
+        'secondary': '#176B87',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F4FF',
+        'on-secondary-container': '#003546',
+        'accent': '#36A889',
+        'on-accent': '#002118',
+        'tertiary-container': '#BAFFE5',
+        'on-tertiary-container': '#00382B',
+        'surface': '#FFFFFF',
+        'surface-light': '#F3F8FA',
+        'surface-container': '#E8F3F5',
+        'on-surface': '#172B3A',
+        'on-surface-muted': '#4D6171',
+        'outline': '#889395',
+        'outline-variant': '#D9E5E7',
+        'success': '#006B54',
+        'on-success': '#FFFFFF',
+        'success-container': '#BAFFE5',
+        'on-success-container': '#00382B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#4A2800',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cantarell"', 'sans-serif'],
+        'headline': ['"Cantarell"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="/static/css/hms.css">
+</head>
+<body data-hms-page="admin_profile" class="bg-surface-light text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-64 bg-surface border-r border-outline-variant flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center gap-gutter-sm">
+          <img src="/static/images/logo.jpeg" alt="Medicare Plus Hospital Logo" class="w-10 h-10 rounded object-cover bg-surface border border-outline-variant shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-sm text-on-surface leading-none truncate">MEDICARE PLUS</span>
+            <span class="font-label text-label-sm text-secondary uppercase tracking-wider mt-0.5">ADMIN PORTAL</span>
+          </div>
+        </div>
+        <nav class="p-3 flex flex-col gap-0.5" aria-label="Admin Navigation">
+          <a href="/admin-panel/dashboard/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span><span>Dashboard</span></a>
+          <a href="/admin-panel/patients/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span><span>Patient Management</span></a>
+          <a href="/admin-panel/doctors/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">stethoscope</span><span>Doctor Management</span></a>
+          <a href="/admin-panel/specialities/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">medical_services</span><span>Speciality Management</span></a>
+          <a href="/admin-panel/appointments/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span><span>Appointment Management</span></a>
+          <a href="/admin-panel/emergency/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg text-error" aria-hidden="true">emergency</span><span>Emergency Appointments</span></a>
+          <a href="/admin-panel/schedules/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span><span>Schedule Management</span></a>
+          <a href="/admin-panel/payments/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span><span>Payment Management</span></a>
+          <a href="/admin-panel/revenue/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span><span>Revenue Reports</span></a>
+          <a href="/admin-panel/reports/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">analytics</span><span>Reports and Analytics</span></a>
+          <a href="/admin-panel/notifications/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span><span>Notifications</span></a>
+          <a href="/admin-panel/profile/" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">manage_accounts</span><span>Admin Profile</span></a>
+          <a href="/admin-panel/settings/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span><span>Settings</span></a>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-outline-variant">
+        <a href="/admin-panel/login/" class="flex items-center gap-3 px-3 py-2 rounded text-error hover:bg-error-container font-label text-label-md"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-outline-variant px-4 sm:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="/admin-panel/dashboard/" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-light border border-outline-variant text-on-surface" aria-label="Back to Dashboard"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></a>
+          <h1 class="font-headline text-title-lg text-on-surface truncate" data-design-text-token="title-lg">Admin Profile</h1>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-gutter-lg max-w-4xl space-y-6">
+        <section class="bg-surface border border-outline-variant rounded-lg p-5 sm:p-6 space-y-5">
+          <div class="flex items-center gap-4 pb-5 border-b border-outline-variant">
+            <div class="w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-headline text-title-lg">VM</div>
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface">Vikram Malhotra</h2>
+              <p class="font-body text-body-sm text-secondary">Super Administrator · Medicare Plus Hospital</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-muted mb-1">Admin Name</label>
+              <input type="text" value="Vikram Malhotra" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-body-md">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-muted mb-1">Admin Email</label>
+              <input type="email" value="admin@medicareplus.org" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-body-md">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-muted mb-1">Mobile Number</label>
+              <input type="tel" value="+91 98450 00001" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-body-md">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-muted mb-1">Role</label>
+              <input type="text" value="Super Administrator" readonly class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-light text-body-md">
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" class="px-5 py-2 rounded bg-primary text-on-primary font-label text-label-md">Save Profile</button>
+          </div>
+        </section>
+
+        <section class="bg-surface border border-outline-variant rounded-lg p-5 sm:p-6 space-y-4">
+          <h2 class="font-headline text-title-md text-on-surface">Change Password</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <input type="password" placeholder="Current Password" class="px-3 py-2 rounded border border-outline-variant bg-surface text-body-sm">
+            <input type="password" placeholder="New Password" class="px-3 py-2 rounded border border-outline-variant bg-surface text-body-sm">
+            <input type="password" placeholder="Confirm New Password" class="px-3 py-2 rounded border border-outline-variant bg-surface text-body-sm">
+          </div>
+          <div class="flex justify-end">
+            <button type="button" class="px-5 py-2 rounded border border-outline-variant bg-surface-light font-label text-label-md text-secondary">Update Password</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+  <div id="hms-toast-root" class="hms-toast-root" aria-live="polite"></div>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/admin_pages.js"></script>
+  <script src="/static/js/app.js"></script>
+</body></html>

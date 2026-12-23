@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Management — Medicare Plus Hospital</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#087F8C',
+        'medical-blue': '#176B87',
+        'soft-green': '#36A889',
+        'dark-navy': '#172B3A',
+        'light-ice': '#F3F8FA',
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFF8FF',
+        'on-primary-container': '#00363D',
+        'secondary': '#176B87',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F4FF',
+        'on-secondary-container': '#003546',
+        'accent': '#36A889',
+        'on-accent': '#002118',
+        'tertiary-container': '#BAFFE5',
+        'on-tertiary-container': '#00382B',
+        'surface': '#FFFFFF',
+        'surface-light': '#F3F8FA',
+        'surface-container': '#E8F3F5',
+        'on-surface': '#172B3A',
+        'on-surface-muted': '#4D6171',
+        'outline': '#889395',
+        'outline-variant': '#D9E5E7',
+        'success': '#006B54',
+        'on-success': '#FFFFFF',
+        'success-container': '#BAFFE5',
+        'on-success-container': '#00382B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#4A2800',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cantarell"', 'sans-serif'],
+        'headline': ['"Cantarell"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="/static/css/hms.css">
+</head>
+<body data-hms-page="patient_management" class="bg-surface-light text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Admin Desktop Sidebar -->
+    <aside id="admin-sidebar" class="hidden lg:flex w-64 bg-surface border-r border-outline-variant flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-outline-variant flex items-center gap-gutter-sm">
+          <img src="/static/images/logo.jpeg" alt="Medicare Plus Hospital Logo" class="w-10 h-10 rounded object-cover bg-surface border border-outline-variant shrink-0">
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span class="font-headline text-title-sm text-on-surface leading-none truncate" data-design-text-token="title-sm">MEDICARE PLUS</span>
+            <span class="font-label text-label-sm text-secondary uppercase tracking-wider mt-0.5" data-design-text-token="label-sm">ADMIN PORTAL</span>
+          </div>
+        </div>
+        <nav class="p-3 flex flex-col gap-0.5" aria-label="Admin Navigation">
+          <span class="sidebar-label px-3 pt-2 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Overview</span>
+          <a href="/admin-panel/dashboard/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <span class="sidebar-label px-3 pt-3 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Clinical &amp; Patients</span>
+          <a href="/admin-panel/patients/" class="flex items-center gap-3 px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">groups</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Patient Management</span>
+          </a>
+          <a href="/admin-panel/doctors/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">stethoscope</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Doctor Management</span>
+          </a>
+          <a href="/admin-panel/specialities/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">medical_services</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Speciality Management</span>
+          </a>
+          <span class="sidebar-label px-3 pt-3 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Operations</span>
+          <a href="/admin-panel/appointments/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">event_note</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Appointment Management</span>
+          </a>
+          <a href="/admin-panel/emergency/" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-error shrink-0" aria-hidden="true">emergency</span>
+              <span class="sidebar-label truncate" data-design-text-token="label-md">Emergency Appointments</span>
+            </span>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="/admin-panel/schedules/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">calendar_month</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Schedule Management</span>
+          </a>
+          <span class="sidebar-label px-3 pt-3 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">Finance &amp; Analytics</span>
+          <a href="/admin-panel/payments/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">payments</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Payment Management</span>
+          </a>
+          <a href="/admin-panel/revenue/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">bar_chart</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Revenue Reports</span>
+          </a>
+          <a href="/admin-panel/reports/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">analytics</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Reports and Analytics</span>
+          </a>
+          <span class="sidebar-label px-3 pt-3 pb-1 font-label text-label-sm text-on-surface-muted uppercase tracking-wider" data-design-text-token="label-sm">System</span>
+          <a href="/admin-panel/notifications/" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">notifications</span>
+              <span class="sidebar-label truncate" data-design-text-token="label-md">Notifications</span>
+            </span>
+            <span class="sidebar-label inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">5</span>
+          </a>
+          <a href="/admin-panel/profile/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">manage_accounts</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Admin Profile</span>
+          </a>
+          <a href="/admin-panel/settings/" class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-label truncate" data-design-text-token="label-md">Settings</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-3 border-t border-outline-variant">
+        <a href="/admin-panel/login/" class="flex items-center gap-3 px-3 py-2 rounded text-error hover:bg-error-container font-label text-label-md">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">logout</span>
+          <span class="sidebar-label" data-design-text-token="label-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-outline-variant px-4 sm:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="/admin-panel/dashboard/" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-light border border-outline-variant text-on-surface" aria-label="Back to Dashboard">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-title-lg text-on-surface truncate" data-design-text-token="title-lg">Patient Management</h1>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="/admin-panel/notifications/" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-light border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">5</span>
+          </a>
+          <a href="/admin-panel/profile/" class="inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-surface-light border border-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-sm">VM</div>
+            <span class="hidden md:inline font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Vikram Malhotra</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-gutter-lg space-y-6">
+        <!-- Search & Filters -->
+        <section class="bg-surface border border-outline-variant rounded-lg p-4 sm:p-5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+            <div class="md:col-span-5">
+              <label for="patient-search" class="block font-label text-label-sm text-on-surface-muted mb-1" data-design-text-token="label-sm">Search Patient (Name, ID, Mobile, Email)</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-title-lg text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+                <input id="patient-search" type="text" placeholder="e.g. Ananya Sharma or PT-2026-0142" class="w-full pl-10 pr-4 py-2 rounded border border-outline-variant bg-surface text-body-md text-on-surface">
+              </div>
+            </div>
+            <div class="md:col-span-3">
+              <label for="gender-filter" class="block font-label text-label-sm text-on-surface-muted mb-1" data-design-text-token="label-sm">Filter by Gender</label>
+              <select id="gender-filter" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-body-md text-on-surface">
+                <option value="all">All Genders</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label for="reg-date-filter" class="block font-label text-label-sm text-on-surface-muted mb-1" data-design-text-token="label-sm">Registration Date</label>
+              <input id="reg-date-filter" type="date" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-body-md text-on-surface">
+            </div>
+            <div class="md:col-span-2 flex gap-2">
+              <button type="button" id="reset-patient-filters" class="w-full px-4 py-2 rounded border border-outline-variant bg-surface-light text-on-surface font-label text-label-md hover:bg-surface-container">Reset</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Patients Table -->
+        <section class="bg-surface border border-outline-variant rounded-lg overflow-hidden">
+          <div class="px-5 py-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Registered Patients Directory</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Showing 5 of 1,482 registered patient accounts</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Active: 1,461 · Inactive: 21</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-light border-b border-outline-variant font-label text-label-sm text-on-surface-muted uppercase">
+                  <th class="py-3 px-4">Patient ID</th>
+                  <th class="py-3 px-4">Patient Name</th>
+                  <th class="py-3 px-4">Mobile Number</th>
+                  <th class="py-3 px-4">Email</th>
+                  <th class="py-3 px-4">Gender</th>
+                  <th class="py-3 px-4">Registration Date</th>
+                  <th class="py-3 px-4">Total Appts</th>
+                  <th class="py-3 px-4">Account Status</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patients-tbody" class="divide-y divide-outline-variant font-body text-body-sm">
+                <tr class="patient-row hover:bg-surface-light" data-gender="Female" data-search="PT-2026-0142 Ananya Sharma +91 98765 43210 ananya.sharma@email.com">
+                  <td class="py-3 px-4 font-mono text-mono-sm tabular-nums">PT-2026-0142</td>
+                  <td class="py-3 px-4 font-medium text-on-surface">Ananya Sharma</td>
+                  <td class="py-3 px-4 tabular-nums">+91 98765 43210</td>
+                  <td class="py-3 px-4">ananya.sharma@email.com</td>
+                  <td class="py-3 px-4">Female</td>
+                  <td class="py-3 px-4 tabular-nums">12 Oct 2026</td>
+                  <td class="py-3 px-4 tabular-nums">6</td>
+                  <td class="py-3 px-4"><span class="status-badge px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                    <a href="/admin-panel/patients/details/" class="font-label text-label-sm text-secondary hover:underline">View</a>
+                    <button type="button" class="edit-patient-btn font-label text-label-sm text-on-surface hover:underline">Edit</button>
+                    <a href="/admin-panel/patients/details/#appointments" class="font-label text-label-sm text-secondary hover:underline">History</a>
+                    <button type="button" class="toggle-status-btn font-label text-label-sm text-error hover:underline">Deactivate</button>
+                  </td>
+                </tr>
+                <tr class="patient-row hover:bg-surface-light" data-gender="Male" data-search="PT-2026-0143 Rajesh Nair +91 98220 11450 rajesh.nair@email.com">
+                  <td class="py-3 px-4 font-mono text-mono-sm tabular-nums">PT-2026-0143</td>
+                  <td class="py-3 px-4 font-medium text-on-surface">Rajesh Nair</td>
+                  <td class="py-3 px-4 tabular-nums">+91 98220 11450</td>
+                  <td class="py-3 px-4">rajesh.nair@email.com</td>
+                  <td class="py-3 px-4">Male</td>
+                  <td class="py-3 px-4 tabular-nums">18 Nov 2026</td>
+                  <td class="py-3 px-4 tabular-nums">3</td>
+                  <td class="py-3 px-4"><span class="status-badge px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                    <a href="/admin-panel/patients/details/" class="font-label text-label-sm text-secondary hover:underline">View</a>
+                    <button type="button" class="edit-patient-btn font-label text-label-sm text-on-surface hover:underline">Edit</button>
+                    <a href="/admin-panel/patients/details/#appointments" class="font-label text-label-sm text-secondary hover:underline">History</a>
+                    <button type="button" class="toggle-status-btn font-label text-label-sm text-error hover:underline">Deactivate</button>
+                  </td>
+                </tr>
+                <tr class="patient-row hover:bg-surface-light" data-gender="Female" data-search="PT-2026-0144 Meera Krishnan +91 99104 55320 meera.k@email.com">
+                  <td class="py-3 px-4 font-mono text-mono-sm tabular-nums">PT-2026-0144</td>
+                  <td class="py-3 px-4 font-medium text-on-surface">Meera Krishnan</td>
+                  <td class="py-3 px-4 tabular-nums">+91 99104 55320</td>
+                  <td class="py-3 px-4">meera.k@email.com</td>
+                  <td class="py-3 px-4">Female</td>
+                  <td class="py-3 px-4 tabular-nums">02 Dec 2026</td>
+                  <td class="py-3 px-4 tabular-nums">4</td>
+                  <td class="py-3 px-4"><span class="status-badge px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                    <a href="/admin-panel/patients/details/" class="font-label text-label-sm text-secondary hover:underline">View</a>
+                    <button type="button" class="edit-patient-btn font-label text-label-sm text-on-surface hover:underline">Edit</button>
+                    <a href="/admin-panel/patients/details/#appointments" class="font-label text-label-sm text-secondary hover:underline">History</a>
+                    <button type="button" class="toggle-status-btn font-label text-label-sm text-error hover:underline">Deactivate</button>
+                  </td>
+                </tr>
+                <tr class="patient-row hover:bg-surface-light" data-gender="Male" data-search="PT-2026-0145 Suresh Kulkarni +91 97654 22190 suresh.k@email.com">
+                  <td class="py-3 px-4 font-mono text-mono-sm tabular-nums">PT-2026-0145</td>
+                  <td class="py-3 px-4 font-medium text-on-surface">Suresh Kulkarni</td>
+                  <td class="py-3 px-4 tabular-nums">+91 97654 22190</td>
+                  <td class="py-3 px-4">suresh.k@email.com</td>
+                  <td class="py-3 px-4">Male</td>
+                  <td class="py-3 px-4 tabular-nums">10 Dec 2026</td>
+                  <td class="py-3 px-4 tabular-nums">2</td>
+                  <td class="py-3 px-4"><span class="status-badge px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-muted font-label text-label-sm">Inactive</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                    <a href="/admin-panel/patients/details/" class="font-label text-label-sm text-secondary hover:underline">View</a>
+                    <button type="button" class="edit-patient-btn font-label text-label-sm text-on-surface hover:underline">Edit</button>
+                    <a href="/admin-panel/patients/details/#appointments" class="font-label text-label-sm text-secondary hover:underline">History</a>
+                    <button type="button" class="toggle-status-btn font-label text-label-sm text-success hover:underline">Activate</button>
+                  </td>
+                </tr>
+                <tr class="patient-row hover:bg-surface-light" data-gender="Female" data-search="PT-2026-0148 Kavita Deshmukh +91 98111 77430 kavita.d@email.com">
+                  <td class="py-3 px-4 font-mono text-mono-sm tabular-nums">PT-2026-0148</td>
+                  <td class="py-3 px-4 font-medium text-on-surface">Kavita Deshmukh</td>
+                  <td class="py-3 px-4 tabular-nums">+91 98111 77430</td>
+                  <td class="py-3 px-4">kavita.d@email.com</td>
+                  <td class="py-3 px-4">Female</td>
+                  <td class="py-3 px-4 tabular-nums">23 Dec 2026</td>
+                  <td class="py-3 px-4 tabular-nums">1</td>
+                  <td class="py-3 px-4"><span class="status-badge px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span></td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                    <a href="/admin-panel/patients/details/" class="font-label text-label-sm text-secondary hover:underline">View</a>
+                    <button type="button" class="edit-patient-btn font-label text-label-sm text-on-surface hover:underline">Edit</button>
+                    <a href="/admin-panel/patients/details/#appointments" class="font-label text-label-sm text-secondary hover:underline">History</a>
+                    <button type="button" class="toggle-status-btn font-label text-label-sm text-error hover:underline">Deactivate</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Pagination -->
+          <div class="px-5 py-3.5 border-t border-outline-variant bg-surface-light flex flex-wrap items-center justify-between gap-3">
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Page 1 of 297</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface font-label text-label-sm text-on-surface-muted">Previous</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm">1</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface font-label text-label-sm text-on-surface">2</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface font-label text-label-sm text-on-surface">3</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-outline-variant bg-surface font-label text-label-sm text-on-surface">Next</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Patient Modal -->
+  <div id="edit-patient-modal" hidden class="fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline-variant rounded-lg shadow-sm max-w-md w-full p-gutter-lg">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Edit Patient Record</h3>
+        <button type="button" id="close-edit-patient" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="space-y-3 mb-5">
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-muted mb-1">Full Name</label>
+          <input type="text" value="Ananya Sharma" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-body-md">
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-muted mb-1">Mobile Number</label>
+          <input type="text" value="+91 98765 43210" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-body-md">
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-muted mb-1">Email</label>
+          <input type="email" value="ananya.sharma@email.com" class="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-body-md">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" id="cancel-edit-patient" class="px-4 py-2 rounded border border-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" id="save-edit-patient" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  
+
+
+  <div id="hms-toast-root" class="hms-toast-root" aria-live="polite"></div>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/admin_pages.js"></script>
+  <script src="/static/js/app.js"></script>
+</body></html>

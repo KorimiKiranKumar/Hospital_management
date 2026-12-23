@@ -1,0 +1,657 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicare Plus Hospital — Cardiology &amp; Physiotherapy Care</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#087F8C',
+        'medical-blue': '#176B87',
+        'soft-green': '#36A889',
+        'dark-navy': '#172B3A',
+        'light-ice': '#F3F8FA',
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFF8FF',
+        'on-primary-container': '#00363D',
+        'secondary': '#176B87',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F4FF',
+        'on-secondary-container': '#003546',
+        'accent': '#36A889',
+        'on-accent': '#002118',
+        'tertiary-container': '#BAFFE5',
+        'on-tertiary-container': '#00382B',
+        'surface': '#FFFFFF',
+        'surface-light': '#F3F8FA',
+        'surface-container': '#E8F3F5',
+        'on-surface': '#172B3A',
+        'on-surface-muted': '#4D6171',
+        'outline': '#889395',
+        'outline-variant': '#D9E5E7',
+        'success': '#006B54',
+        'on-success': '#FFFFFF',
+        'success-container': '#BAFFE5',
+        'on-success-container': '#00382B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#4A2800',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cantarell"', 'sans-serif'],
+        'headline': ['"Cantarell"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="/static/css/hms.css">
+</head>
+<body data-hms-page="public_homepage" class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-surface border-b border-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+      <!-- Brand Logo (Cross + Heart + ECG) -->
+      <a href="#home" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <img src="/static/images/logo.jpeg" alt="Medicare Plus Hospital Logo" class="w-10 h-10 rounded object-cover bg-surface border border-outline-variant shrink-0">
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-surface tracking-tight leading-none" data-design-text-token="title-md">MEDICARE PLUS</span>
+          <span class="font-label text-label-sm text-primary tracking-wider uppercase" data-design-text-token="label-sm">HOSPITAL</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary Navigation">
+        <a href="#home" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+        <a href="#about" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">About Hospital</a>
+        <a href="#specialities" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Specialities</a>
+        <a href="#doctors" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Doctors</a>
+        <a href="#fees" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Appointment Fees</a>
+        <a href="#contact" class="font-label text-label-lg text-on-surface-muted hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact Us</a>
+      </nav>
+
+      <!-- Auth Actions -->
+      <div class="hidden lg:flex items-center gap-gutter-sm shrink-0">
+        <a href="/admin-panel/login/" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded text-on-surface-muted hover:text-primary hover:bg-surface-light transition-colors duration-state-change" title="Hospital Administrator Portal">
+          <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">admin_panel_settings</span>
+          <span class="font-label text-label-md" data-design-text-token="label-md">Admin</span>
+        </a>
+        <a href="/login/" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-4 py-2 rounded bg-surface text-primary border border-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Login</span>
+        </a>
+        <a href="/register/" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-4 py-2 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Register</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-light text-on-surface border border-outline-variant hover:bg-surface-container">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden bg-surface border-t border-outline-variant px-4 py-4 flex flex-col gap-3">
+      <a href="#home" class="font-label text-label-lg text-on-surface py-2">Home</a>
+      <a href="#about" class="font-label text-label-lg text-on-surface-muted py-2">About Hospital</a>
+      <a href="#specialities" class="font-label text-label-lg text-on-surface-muted py-2">Specialities</a>
+      <a href="#doctors" class="font-label text-label-lg text-on-surface-muted py-2">Doctors</a>
+      <a href="#fees" class="font-label text-label-lg text-on-surface-muted py-2">Appointment Fees</a>
+      <a href="#contact" class="font-label text-label-lg text-on-surface-muted py-2">Contact Us</a>
+      <div class="pt-3 border-t border-outline-variant flex items-center gap-3">
+        <a href="/login/" class="flex-1 text-center px-4 py-2.5 rounded bg-surface text-primary border border-primary font-label text-label-lg">Login</a>
+        <a href="/register/" class="flex-1 text-center px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- B. Hero Section -->
+    <section id="home" class="bg-surface-light border-b border-outline-variant py-12 lg:py-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-tertiary-container text-on-tertiary-container">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">24/7 Emergency &amp; Specialist Care</span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+            Your Health, Our Priority. Care That Never Stops.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose" data-design-text-token="body-lg">
+            Experience trusted healthcare with expert cardiology and physiotherapy services. Our team is committed to providing quality treatment, compassionate care, and 24/7 emergency support.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="/patient/book-appointment/" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_add_on</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Appointment</span>
+            </a>
+            <a href="#specialities" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded bg-surface text-primary border border-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Explore Our Specialities</span>
+            </a>
+          </div>
+          <!-- Three Hero Highlights -->
+          <div class="pt-gutter-md border-t border-outline-variant grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary-container text-on-primary-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">emergency</span>
+              </span>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">24/7 Emergency Support</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-secondary-container text-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">stethoscope</span>
+              </span>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Expert Medical Professionals</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-tertiary-container text-on-tertiary-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+              </span>
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Easy Appointment Booking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-xl overflow-hidden border border-outline-variant bg-surface shadow-sm">
+            <img src="/static/images/hero_hospital.jpeg" alt="Doctor consulting with a patient at Medicare Plus Hospital" class="w-full h-72 sm:h-96 object-cover">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Hospital Information Section (About Hospital) -->
+    <section id="about" class="py-12 lg:py-section bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">About Medicare Plus Hospital</h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Dedicated private healthcare focused on Cardiology and Physiotherapy, combining transparent offline consultation fees with round-the-clock emergency readiness.
+            </p>
+          </div>
+          <!-- Prominent Emergency Contact Callout -->
+          <div class="flex items-center gap-gutter-md bg-error-container text-on-error-container border border-error/20 rounded-lg px-5 py-3.5 shrink-0">
+            <span class="material-symbols-outlined text-headline-sm text-error" aria-hidden="true">call</span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">24/7 Emergency Helpline</span>
+              <span class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">[Enter Hospital Phone Number]</span>
+            </div>
+            <a href="tel:+910000000000" class="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded bg-error text-on-error hover:opacity-90 transition-colors duration-state-change">
+              <span class="font-label text-label-md" data-design-text-token="label-md">Call Now</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">local_hospital</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hospital Name</h3>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">MEDICARE PLUS HOSPITAL</p>
+          </article>
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">schedule</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Availability &amp; Working Days</h3>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">24 Hours / 7 Days · Monday to Sunday</p>
+          </article>
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">location_on</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hospital Address</h3>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">[Enter Actual Hospital Address]</p>
+          </article>
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">contact_mail</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Contact &amp; Email</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">[Enter Hospital Phone Number]<br>[Enter Hospital Email]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Specialities Section (ONLY TWO: Cardiology & Physiotherapy) -->
+    <section id="specialities" class="py-12 lg:py-section bg-surface-light border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Our Medical Specialities</h2>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+            Medicare Plus Hospital focuses exclusively on two specialized departments to deliver focused clinical excellence.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Speciality 1: Cardiology -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between shadow-sm h-full">
+            <div>
+              <img src="/static/images/cardiology_dept.png" alt="Cardiology Department diagnostic equipment at Medicare Plus Hospital" class="w-full h-56 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary-container text-on-primary-container shrink-0">
+                    <span class="material-symbols-outlined" aria-hidden="true">cardiology</span>
+                  </span>
+                  <div>
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Cardiology Department</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Consultation Timings: Monday – Saturday · 9:00 AM – 1:00 PM</p>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  Comprehensive heart care services focused on prevention, diagnosis, monitoring, and treatment of cardiovascular conditions.
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-primary text-title-sm" aria-hidden="true">check_circle</span>Heart health consultations</li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-primary text-title-sm" aria-hidden="true">check_circle</span>Blood pressure assessment</li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-primary text-title-sm" aria-hidden="true">check_circle</span>ECG consultation and assessment</li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-primary text-title-sm" aria-hidden="true">check_circle</span>Cardiovascular risk evaluation</li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-primary text-title-sm" aria-hidden="true">check_circle</span>Follow-up consultations</li>
+                </ul>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md bg-surface-light border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Appointment consultation fee: <strong class="font-mono tabular-nums text-secondary">₹500</strong> (advance booking)</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Emergency appointment fee: <strong class="font-mono tabular-nums text-error">₹1,000</strong></span>
+              </div>
+              <a href="/patient/book-appointment/?speciality=cardiology" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change shrink-0">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Cardiology Appointment</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Speciality 2: Physiotherapy -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between shadow-sm h-full">
+            <div>
+              <img src="/static/images/physio_dept.png" alt="Physiotherapy Department rehabilitation session at Medicare Plus Hospital" class="w-full h-56 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-md">
+                <header class="flex items-center gap-gutter-md">
+                  <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-tertiary-container text-on-tertiary-container shrink-0">
+                    <span class="material-symbols-outlined" aria-hidden="true">physical_therapy</span>
+                  </span>
+                  <div>
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Physiotherapy Department</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Consultation Timings: Monday – Saturday · 9:00 AM – 6:00 PM</p>
+                  </div>
+                </header>
+                <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  Personalized rehabilitation and physical therapy programs to improve mobility, reduce pain, and support recovery.
+                </p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-title-sm" aria-hidden="true">check_circle</span>Back pain management</li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-title-sm" aria-hidden="true">check_circle</span>Neck pain management</li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-title-sm" aria-hidden="true">check_circle</span>Joint rehabilitation</li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-title-sm" aria-hidden="true">check_circle</span>Sports injury rehabilitation</li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-title-sm" aria-hidden="true">check_circle</span>Post-surgery rehabilitation</li>
+                  <li class="flex items-center gap-2 font-body text-body-sm text-on-surface"><span class="material-symbols-outlined text-success text-title-sm" aria-hidden="true">check_circle</span>Mobility and exercise therapy</li>
+                </ul>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md bg-surface-light border-t border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Appointment consultation fee: <strong class="font-mono tabular-nums text-secondary">₹500</strong> (advance booking)</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Emergency appointment fee: <strong class="font-mono tabular-nums text-error">₹1,000</strong></span>
+              </div>
+              <a href="/patient/book-appointment/?speciality=physiotherapy" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change shrink-0">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Physiotherapy Appointment</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Doctor Profiles -->
+    <section id="doctors" class="py-12 lg:py-section bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Our Specialist Doctors</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Dedicated specialists for Cardiology and Physiotherapy consultations.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Doctor 1: Cardiologist -->
+          <article class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col sm:flex-row gap-gutter-lg items-start shadow-sm h-full">
+            <img src="/static/images/doctor_cardio_portrait.png" alt="Cardiologist profile portrait" class="w-28 h-28 rounded-lg object-cover border border-outline-variant shrink-0">
+            <div class="flex flex-col gap-gutter-sm flex-1">
+              <span class="inline-flex self-start items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Cardiologist</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Dr. [Name]</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Qualification: [MBBS, MD / DM – Cardiology]</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Experience: [Enter Experience]</p>
+              <div class="pt-2 border-t border-outline-variant flex items-center justify-between gap-gutter-sm mt-auto">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Available: 9:00 AM – 1:00 PM</span>
+                <a href="/patient/book-appointment/?speciality=cardiology" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Book Slot →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Doctor 2: Physiotherapist -->
+          <article class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col sm:flex-row gap-gutter-lg items-start shadow-sm h-full">
+            <img src="/static/images/doctor_physio.png" alt="Physiotherapist profile portrait" class="w-28 h-28 rounded-lg object-cover border border-outline-variant shrink-0">
+            <div class="flex flex-col gap-gutter-sm flex-1">
+              <span class="inline-flex self-start items-center px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label text-label-sm" data-design-text-token="label-sm">Physiotherapist</span>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Dr. [Name]</h3>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Qualification: [BPT / MPT]</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Experience: [Enter Experience]</p>
+              <div class="pt-2 border-t border-outline-variant flex items-center justify-between gap-gutter-sm mt-auto">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Available: 9:00 AM – 6:00 PM</span>
+                <a href="/patient/book-appointment/?speciality=physiotherapy" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Book Slot →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Appointment Fee Section -->
+    <section id="fees" class="py-12 lg:py-section bg-surface-light border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Transparent Appointment Fees</h2>
+          <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+            Clear consultation pricing with offline payment at the hospital reception.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Card 1: Emergency Appointment -->
+          <article class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-sm h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-md" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">emergency</span>
+                  Emergency Appointment
+                </span>
+                <span class="font-mono text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹1,000</span>
+              </div>
+              <ul class="flex flex-col gap-2.5 pt-2">
+                <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-muted"><span class="material-symbols-outlined text-error text-title-md mt-0.5" aria-hidden="true">check_circle</span>For urgent appointment requests.</li>
+                <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-muted"><span class="material-symbols-outlined text-error text-title-md mt-0.5" aria-hidden="true">check_circle</span>Subject to doctor availability.</li>
+                <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-muted"><span class="material-symbols-outlined text-error text-title-md mt-0.5" aria-hidden="true">check_circle</span>Emergency services available 24/7.</li>
+                <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-muted"><span class="material-symbols-outlined text-error text-title-md mt-0.5" aria-hidden="true">check_circle</span>Appointment confirmation after availability verification.</li>
+              </ul>
+            </div>
+            <a href="/patient/book-appointment/?type=emergency" class="w-full inline-flex items-center justify-center px-5 py-3 rounded bg-secondary text-on-secondary hover:bg-primary transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Emergency Appointment</span>
+            </a>
+          </article>
+
+          <!-- Card 2: Advance Appointment -->
+          <article class="bg-surface border-2 border-primary rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-sm h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-title-sm" aria-hidden="true">event_available</span>
+                  Advance Appointment
+                </span>
+                <span class="font-mono text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹500</span>
+              </div>
+              <ul class="flex flex-col gap-2.5 pt-2">
+                <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-muted"><span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">check_circle</span>Appointment must be booked at least 2 days in advance.</li>
+                <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-muted"><span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">check_circle</span>Payment is made offline at the hospital.</li>
+                <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-muted"><span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">check_circle</span>Patient visits the hospital at the confirmed appointment time.</li>
+                <li class="flex items-start gap-2.5 font-body text-body-md text-on-surface-muted"><span class="material-symbols-outlined text-primary text-title-md mt-0.5" aria-hidden="true">check_circle</span>Subject to doctor availability.</li>
+              </ul>
+            </div>
+            <a href="/patient/book-appointment/?type=advance" class="w-full inline-flex items-center justify-center px-5 py-3 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Book Advance Appointment</span>
+            </a>
+          </article>
+        </div>
+
+        <div class="bg-surface border border-outline-variant rounded-lg p-gutter-md flex items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Pricing Policy: Advance booking (₹500) requires at least 2 days&#39; notice before the appointment date. Urgent bookings within 2 days are processed as Emergency Appointments (₹1,000) subject to doctor availability. All payments are collected offline at the hospital reception.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. Why Choose Us -->
+    <section class="py-12 lg:py-section bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg flex flex-col gap-gutter-xl">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Why Choose Medicare Plus Hospital</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">emergency</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">24/7 Emergency Support</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Round-the-clock emergency response with rapid availability verification.</p>
+          </article>
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">medical_services</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Experienced Medical Team</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Qualified specialists committed to attentive, evidence-based clinical care.</p>
+          </article>
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">cardiology</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dedicated Cardiology Department</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Focused cardiac evaluations, ECG assessments, and blood pressure monitoring.</p>
+          </article>
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">physical_therapy</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Personalized Physiotherapy</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Tailored mobility, joint, and post-surgery rehabilitation programs.</p>
+          </article>
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">payments</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Transparent Consultation Fees</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Clear ₹500 advance and ₹1,000 emergency rates paid offline at reception.</p>
+          </article>
+          <article class="bg-surface-light border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-primary text-headline-sm" aria-hidden="true">event_available</span>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Easy Appointment Booking</h3>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Guided online slot selection with instant booking reference IDs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- I. Testimonials (Editable Placeholders) -->
+    <section class="py-12 lg:py-section bg-surface-light border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Patient Feedback</h2>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Placeholder testimonial cards ready for verified hospital patient feedback.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <p class="font-body text-body-md text-on-surface-muted italic" data-design-text-token="body-md">&#34;[Enter verified patient feedback regarding Cardiology consultation and care experience.]&#34;</p>
+            <div class="pt-3 border-t border-outline-variant">
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">[Patient Name 1]</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Cardiology Patient</p>
+            </div>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <p class="font-body text-body-md text-on-surface-muted italic" data-design-text-token="body-md">&#34;[Enter verified patient feedback regarding Physiotherapy rehabilitation and recovery progress.]&#34;</p>
+            <div class="pt-3 border-t border-outline-variant">
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">[Patient Name 2]</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Physiotherapy Patient</p>
+            </div>
+          </article>
+          <article class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <p class="font-body text-body-md text-on-surface-muted italic" data-design-text-token="body-md">&#34;[Enter verified patient feedback regarding 24/7 emergency response and appointment booking.]&#34;</p>
+            <div class="pt-3 border-t border-outline-variant">
+              <p class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">[Patient Name 3]</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Emergency Care Patient</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Hospital Location and Map -->
+    <section id="contact" class="py-12 lg:py-section bg-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Contact &amp; Location</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Visit Medicare Plus Hospital for scheduled Cardiology and Physiotherapy appointments or 24/7 emergency assistance.
+            </p>
+            <div class="flex flex-col gap-gutter-md pt-2">
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">location_on</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Address</p>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">[Enter Actual Hospital Address]</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">call</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Contact Number</p>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">[Enter Hospital Phone Number]</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-primary mt-0.5" aria-hidden="true">mail</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</p>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">[Enter Hospital Email]</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="material-symbols-outlined text-error mt-0.5" aria-hidden="true">emergency</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Emergency Availability</p>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm" id="hms-contact-emergency-hours">Available 24/7 (Monday to Sunday)</p>
+                  <p class="font-mono text-mono-sm text-error tabular-nums mt-0.5" id="hms-contact-emergency-phone"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="self-start inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Get Directions</span>
+          </a>
+        </div>
+
+        <div id="hms-hospital-map" class="lg:col-span-7 bg-surface-light border border-outline-variant rounded-lg p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md min-h-80">
+          <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary-container text-on-primary-container shrink-0">
+            <span class="material-symbols-outlined" style="font-size:28px;" aria-hidden="true">map</span>
+          </span>
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Google Maps Location Placeholder</h3>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md" data-design-text-token="body-sm">
+            Embedded Google Maps view will display [Enter Actual Hospital Address] once the verified hospital coordinates are configured.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- J. Footer -->
+  <footer class="bg-on-surface text-surface py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-headline text-title-lg text-surface" data-design-text-token="title-lg">MEDICARE PLUS HOSPITAL</span>
+        <p class="font-body text-body-sm text-surface/80" data-design-text-token="body-sm">[Enter Actual Hospital Address]</p>
+        <p class="font-body text-body-sm text-surface/80" data-design-text-token="body-sm">Phone: [Enter Hospital Phone Number]</p>
+        <p class="font-body text-body-sm text-surface/80" data-design-text-token="body-sm">Email: [Enter Hospital Email]</p>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-sm text-surface" data-design-text-token="title-sm">Specialities</h3>
+        <a href="#specialities" class="font-body text-body-sm text-surface/80 hover:text-surface">Cardiology Department</a>
+        <a href="#specialities" class="font-body text-body-sm text-surface/80 hover:text-surface">Physiotherapy Department</a>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-sm text-surface" data-design-text-token="title-sm">Quick Links</h3>
+        <a href="#about" class="font-body text-body-sm text-surface/80 hover:text-surface">About Hospital</a>
+        <a href="#doctors" class="font-body text-body-sm text-surface/80 hover:text-surface">Doctors</a>
+        <a href="#fees" class="font-body text-body-sm text-surface/80 hover:text-surface">Appointment Fees</a>
+        <a href="/login/" class="font-body text-body-sm text-surface/80 hover:text-surface">Patient Login</a>
+        <a href="/register/" class="font-body text-body-sm text-surface/80 hover:text-surface">Patient Registration</a>
+        <a href="/admin-panel/login/" class="font-body text-body-sm text-tertiary-container hover:text-surface font-medium">Admin Portal</a>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-sm text-surface" data-design-text-token="title-sm">24/7 Emergency</h3>
+        <p id="hms-footer-emergency-phone" class="font-mono text-mono-md text-tertiary-container tabular-nums" data-design-text-token="mono-md">[Enter Emergency Number]</p>
+        <p class="font-body text-body-sm text-surface/80" data-design-text-token="body-sm">Open Monday to Sunday, 24 Hours</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-gutter-lg mt-10 pt-6 border-t border-surface/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-body text-body-sm text-surface/75" data-design-text-token="body-sm">© 2026 MEDICARE PLUS HOSPITAL. All rights reserved.</p>
+      <div class="flex items-center gap-gutter-lg">
+        <a href="#about" class="font-body text-body-sm text-surface/75 hover:text-surface">Privacy Policy</a>
+        <a href="#about" class="font-body text-body-sm text-surface/75 hover:text-surface">Terms and Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  
+
+
+  <div id="hms-toast-root" class="hms-toast-root" aria-live="polite"></div>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body></html>

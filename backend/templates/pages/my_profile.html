@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — Medicare Plus Hospital</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#087F8C',
+        'medical-blue': '#176B87',
+        'soft-green': '#36A889',
+        'dark-navy': '#172B3A',
+        'light-ice': '#F3F8FA',
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFF8FF',
+        'on-primary-container': '#00363D',
+        'secondary': '#176B87',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F4FF',
+        'on-secondary-container': '#003546',
+        'accent': '#36A889',
+        'on-accent': '#002118',
+        'tertiary-container': '#BAFFE5',
+        'on-tertiary-container': '#00382B',
+        'surface': '#FFFFFF',
+        'surface-light': '#F3F8FA',
+        'surface-container': '#E8F3F5',
+        'on-surface': '#172B3A',
+        'on-surface-muted': '#4D6171',
+        'outline': '#889395',
+        'outline-variant': '#D9E5E7',
+        'success': '#006B54',
+        'on-success': '#FFFFFF',
+        'success-container': '#BAFFE5',
+        'on-success-container': '#00382B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#4A2800',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cantarell"', 'sans-serif'],
+        'headline': ['"Cantarell"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="/static/css/hms.css">
+</head>
+<body data-hms-page="my_profile" class="bg-surface-light text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-64 bg-surface border-r border-outline-variant flex-col justify-between min-h-[1024px] shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg border-b border-outline-variant flex items-center gap-gutter-sm">
+          <img src="/static/images/logo.jpeg" alt="Medicare Plus Hospital Logo" class="w-10 h-10 rounded object-cover bg-surface border border-outline-variant shrink-0">
+          <div class="flex flex-col">
+            <span class="font-headline text-title-sm text-on-surface leading-none" data-design-text-token="title-sm">MEDICARE PLUS</span>
+            <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">PATIENT PORTAL</span>
+          </div>
+        </div>
+        <nav class="p-gutter-md flex flex-col gap-1" aria-label="Patient Portal Navigation">
+          <a href="/patient/dashboard/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/patient/book-appointment/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_add_on</span>
+            <span data-design-text-token="label-lg">Book Appointment</span>
+          </a>
+          <a href="/patient/appointments/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_note</span>
+            <span data-design-text-token="label-lg">My Appointments</span>
+          </a>
+          <a href="/patient/history/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg">Appointment History</span>
+          </a>
+          <a href="/patient/payments/" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg">Payment Details</span>
+          </a>
+          <a href="/patient/profile/" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">My Profile</span>
+          </a>
+          <a href="/patient/notifications/" class="flex items-center justify-between px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-light hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg">Notifications</span>
+            </span>
+            
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant">
+        <a href="/login/" class="flex items-center gap-3 px-3 py-2.5 rounded text-error hover:bg-error-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-surface border-b border-outline-variant px-4 sm:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button id="portal-menu-btn" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-light border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+          <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">My Profile</h1>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="/patient/notifications/" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-light text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+          </a>
+          <a href="/patient/profile/" class="flex items-center gap-2.5">
+            <img src="/static/images/patient_avatar.jpeg" alt="Patient" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+            <span class="hidden sm:inline font-label text-label-md text-on-surface" data-design-text-token="label-md">Patient</span>
+          </a>
+        </div>
+      </header>
+
+      <nav id="portal-mobile-nav" hidden class="lg:hidden bg-surface border-b border-outline-variant px-4 py-3 flex flex-col gap-1">
+        <a href="/patient/dashboard/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Dashboard</a>
+        <a href="/patient/book-appointment/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Book Appointment</a>
+        <a href="/patient/appointments/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">My Appointments</a>
+        <a href="/patient/history/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Appointment History</a>
+        <a href="/patient/payments/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Payment Details</a>
+        <a href="/patient/profile/" class="px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md">My Profile</a>
+        <a href="/patient/notifications/" class="px-3 py-2 rounded text-on-surface-muted font-label text-label-md">Notifications</a>
+        <a href="/login/" class="px-3 py-2 rounded text-error font-label text-label-md">Logout</a>
+      </nav>
+
+      <main class="flex-1 p-4 sm:p-gutter-xl max-w-4xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <div id="profile-saved" hidden role="status" class="px-4 py-3 rounded bg-success-container text-on-success-container font-body text-body-sm">
+          Profile and contact details updated successfully.
+        </div>
+        <div id="profile-error" hidden role="alert" class="px-4 py-3 rounded bg-error-container text-on-error-container font-body text-body-sm"></div>
+
+        <!-- Profile Header -->
+        <section class="bg-surface border border-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col sm:flex-row items-center gap-gutter-lg">
+          <div class="relative shrink-0">
+            <img id="prof-header-img" src="/static/images/patient_avatar.jpeg" alt="Patient profile photo" class="w-24 h-24 rounded-full object-cover border-2 border-primary">
+            <label for="prof-avatar-input" title="Change photo" class="cursor-pointer absolute bottom-0 right-0 inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary border-2 border-surface hover:bg-secondary">
+              <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">photo_camera</span>
+            </label>
+            <input id="prof-avatar-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
+          </div>
+          <div class="flex flex-col gap-1 text-center sm:text-left">
+            <h2 id="prof-header-name" class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Loading profile...</h2>
+            <p id="prof-header-code" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Patient ID: —</p>
+            <p id="prof-header-meta" class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">—</p>
+          </div>
+        </section>
+
+        <!-- Edit Profile & Contact Information -->
+        <section class="bg-surface border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <h3 class="font-title text-title-lg text-on-surface pb-3 border-b border-outline-variant" data-design-text-token="title-lg">Personal &amp; Contact Information</h3>
+          <form id="profile-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Full Name <span class="text-error">*</span></span>
+              <input id="prof-full-name" name="full_name" type="text" required class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Date of Birth <span class="text-error">*</span></span>
+              <input id="prof-dob" name="date_of_birth" type="date" required class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Gender <span class="text-error">*</span></span>
+              <select id="prof-gender" name="gender" required class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Mobile Number <span class="text-error">*</span></span>
+              <input id="prof-mobile" name="mobile_number" type="tel" required class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Blood Group (Optional)</span>
+              <select id="prof-blood-group" name="blood_group" class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+                <option value="">Not specified</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Emergency Contact (Optional)</span>
+              <input id="prof-emergency-contact" name="emergency_contact" type="tel" placeholder="10-digit emergency number" class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+            </label>
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Email Address <span class="text-error">*</span></span>
+              <input id="prof-email" name="email" type="email" required class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+            </label>
+            <label class="sm:col-span-2 flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Address <span class="text-error">*</span></span>
+              <textarea id="prof-address" name="address" rows="2" required class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md"></textarea>
+            </label>
+            <div class="sm:col-span-2 pt-2 flex items-center gap-3">
+              <button id="prof-save-btn" type="submit" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary transition-colors duration-state-change cursor-pointer">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Save Profile Changes</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Change Password -->
+        <section class="bg-surface border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <h3 class="font-title text-title-lg text-on-surface pb-3 border-b border-outline-variant" data-design-text-token="title-lg">Change Password</h3>
+          <div id="pw-feedback" hidden class="px-4 py-3 rounded font-body text-body-sm"></div>
+          <form id="pw-form" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Current Password</span>
+              <input id="pw-current" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">New Password</span>
+              <input id="pw-new" type="password" required minlength="6" placeholder="Minimum 6 chars" class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Confirm New Password</span>
+              <input id="pw-confirm" type="password" required minlength="6" placeholder="Re-enter new password" class="w-full px-3.5 py-2.5 rounded bg-surface text-on-surface border border-outline focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none font-body text-body-md">
+            </label>
+            <div class="sm:col-span-3 pt-2">
+              <button id="pw-save-btn" type="submit" class="inline-flex items-center justify-center px-5 py-2.5 rounded bg-surface text-primary border border-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change cursor-pointer">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Update Password</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+  
+
+
+  <div id="hms-toast-root" class="hms-toast-root" aria-live="polite"></div>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/app.js"></script>
+</body></html>

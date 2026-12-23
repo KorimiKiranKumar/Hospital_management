@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Receipt — Medicare Plus Hospital</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-teal': '#087F8C',
+        'medical-blue': '#176B87',
+        'soft-green': '#36A889',
+        'dark-navy': '#172B3A',
+        'light-ice': '#F3F8FA',
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CFF8FF',
+        'on-primary-container': '#00363D',
+        'secondary': '#176B87',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0F4FF',
+        'on-secondary-container': '#003546',
+        'accent': '#36A889',
+        'on-accent': '#002118',
+        'tertiary-container': '#BAFFE5',
+        'on-tertiary-container': '#00382B',
+        'surface': '#FFFFFF',
+        'surface-light': '#F3F8FA',
+        'surface-container': '#E8F3F5',
+        'on-surface': '#172B3A',
+        'on-surface-muted': '#4D6171',
+        'outline': '#889395',
+        'outline-variant': '#D9E5E7',
+        'success': '#006B54',
+        'on-success': '#FFFFFF',
+        'success-container': '#BAFFE5',
+        'on-success-container': '#00382B',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF3D6',
+        'on-warning-container': '#4A2800',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cantarell"', 'sans-serif'],
+        'headline': ['"Cantarell"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="/static/css/hms.css">
+</head>
+<body data-hms-page="payment_receipt" class="bg-surface-light text-on-surface font-body antialiased min-h-[1024px] p-4 sm:p-8 flex flex-col items-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="w-full max-w-2xl mb-4 flex items-center justify-between">
+    <a href="/admin-panel/payments/" class="inline-flex items-center gap-2 px-3.5 py-2 rounded border border-outline-variant bg-surface font-label text-label-md text-on-surface hover:bg-surface-container">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      <span>Back to Payment Management</span>
+    </a>
+    <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Verified Offline Receipt</span>
+  </div>
+
+  <article class="w-full max-w-2xl bg-surface border border-outline-variant rounded-lg shadow-sm overflow-hidden">
+    <header class="p-6 sm:p-8 bg-secondary text-on-secondary flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="/static/images/logo.jpeg" alt="Medicare Plus Hospital Logo" class="w-10 h-10 rounded object-cover bg-surface border border-outline-variant shrink-0">
+        <div>
+          <h1 class="font-headline text-title-lg text-on-secondary" data-design-text-token="title-lg">MEDICARE PLUS HOSPITAL</h1>
+          <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Official Consultation Fee Receipt</p>
+        </div>
+      </div>
+      <div class="text-left sm:text-right">
+        <p class="font-label text-label-sm text-primary-container">Receipt No.</p>
+        <p class="font-mono text-title-md text-on-secondary tabular-nums">RCP-8841</p>
+      </div>
+    </header>
+
+    <div class="p-6 sm:p-8 space-y-6">
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-body text-body-sm pb-6 border-b border-outline-variant">
+        <div><dt class="text-on-surface-muted">Payment ID</dt><dd class="font-mono font-medium mt-0.5">PAY-4410</dd></div>
+        <div><dt class="text-on-surface-muted">Appointment ID</dt><dd class="font-mono font-medium mt-0.5">APT-9042</dd></div>
+        <div><dt class="text-on-surface-muted">Patient Name</dt><dd class="font-medium mt-0.5">Ananya Sharma (PT-2026-0142)</dd></div>
+        <div><dt class="text-on-surface-muted">Speciality</dt><dd class="font-medium mt-0.5">Cardiology Department</dd></div>
+        <div><dt class="text-on-surface-muted">Consultation Type</dt><dd class="font-medium mt-0.5">Advance Appointment (≥2 days)</dd></div>
+        <div><dt class="text-on-surface-muted">Payment Mode</dt><dd class="font-medium mt-0.5">Offline at Hospital Reception</dd></div>
+        <div><dt class="text-on-surface-muted">Verified By</dt><dd class="font-medium mt-0.5">Vikram Malhotra (Super Admin)</dd></div>
+        <div><dt class="text-on-surface-muted">Verification Date</dt><dd class="font-medium mt-0.5 tabular-nums">23 Dec 2026 · 09:12 AM</dd></div>
+      </dl>
+
+      <div class="flex items-center justify-between p-4 rounded-md bg-surface-light border border-outline-variant">
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Total Amount Paid</span>
+        <span class="font-headline text-headline-sm text-secondary tabular-nums" data-design-text-token="headline-sm">₹500.00</span>
+      </div>
+
+      <p class="font-body text-body-sm text-on-surface-muted text-center" data-design-text-token="body-sm">
+        This is a system-generated administrative receipt verified by Medicare Plus Hospital Reception.
+      </p>
+    </div>
+  </article>
+
+
+  <div id="hms-toast-root" class="hms-toast-root" aria-live="polite"></div>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/admin_pages.js"></script>
+  <script src="/static/js/app.js"></script>
+</body></html>
