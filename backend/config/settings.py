@@ -119,19 +119,35 @@ if not DB_NAME:
         "MySQL configuration error: DB_NAME is missing. Set DB_NAME=hospital_management_db in backend/.env."
     )
 
-# Optional TLS/SSL for managed cloud MySQL 8 (e.g. Aiven MySQL, TiDB Cloud, Railway)
+# Optional TLS/SSL for managed cloud MySQL 8 / TiDB Cloud Serverless
 DB_OPTIONS = {
     "charset": "utf8mb4",
     "use_unicode": True,
     "init_command": "SET sql_mode='STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION'",
-    "connect_timeout": 10,
+    "connect_timeout": 15,
 }
 if env_bool("DB_SSL_REQUIRED", False):
     ssl_ca = os.getenv("DB_SSL_CA", "").strip()
+    if not ssl_ca:
+        for candidate in (
+            "/etc/ssl/certs/ca-certificates.crt",
+            "/etc/pki/tls/certs/ca-bundle.crt",
+            "/etc/ssl/cert.pem",
+        ):
+            if os.path.exists(candidate):
+                ssl_ca = candidate
+                break
+    if not ssl_ca:
+        try:
+            import certifi
+            ssl_ca = certifi.where()
+        except ImportError:
+            ssl_ca = ""
     if ssl_ca:
         DB_OPTIONS["ssl"] = {"ca": ssl_ca}
+        DB_OPTIONS["ssl_mode"] = "VERIFY_IDENTITY"
     else:
-        DB_OPTIONS["ssl"] = {"ssl_mode": "REQUIRED"}
+        DB_OPTIONS["ssl_mode"] = "REQUIRED"
 
 # Keep strict MySQL 8 engine with utf8mb4 and strict transactional SQL mode.
 DATABASES = {
